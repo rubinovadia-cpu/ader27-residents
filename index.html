@@ -110,6 +110,25 @@
     .cards { grid-template-columns: 1fr; }
     .quick { grid-template-columns: repeat(2, 1fr); }
   }
+
+  :root { --bg:#f1f5f9; --text:#172c44; --muted:#53677e; --brand:#245b96; --line:#dce5ef; }
+  header {background:linear-gradient(135deg,#142e4d,#285a8a);padding-bottom:54px;}
+  header h1 {font-size:1.65rem;letter-spacing:-.025em;}
+  .wrap {max-width:1080px;padding-inline:20px;}
+  .tile {min-height:106px;box-shadow:0 2px 8px #16344e09;padding:14px;}
+  .tile .ti {display:grid;place-items:center;width:34px;height:34px;background:#e9f0f9;border-radius:10px;}
+  .tile .tv {margin-top:4px;}
+  .card {box-shadow:0 3px 12px #16344e08;padding:18px;}
+  .card h4 {color:#183b60;font-size:1.05rem;}
+  nav.cats a {min-height:44px;display:flex;align-items:center;}
+  .emergency a {min-height:44px;display:grid;place-items:center;}
+  .roof-notice {background:#fff;border:1px solid #dce5ef;border-inline-start:4px solid #b87922;border-radius:14px;padding:14px 16px;margin:16px 0;}
+  .roof-notice h2 {font-size:1.05rem;margin:0 0 4px;}
+  .roof-notice p {margin:0 0 8px;}
+  .roof-notice button {font:inherit;color:#245b96;background:#eaf1fa;border:0;border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:700;}
+  button:focus-visible,a:focus-visible {outline:3px solid #245b96;outline-offset:3px;}
+  @media(max-width:520px){.wrap{padding-inline:12px;} header h1{font-size:1.25rem;} .tile{min-height:100px;padding:10px;} .tile .tv{font-size:.95rem;} .quick{grid-template-columns:repeat(2,minmax(0,1fr));} .cards{grid-template-columns:minmax(0,1fr);} .emergency a{flex-basis:125px;} header .hrow{gap:10px;} .card{padding:14px;} }
+  @media(max-width:350px){header .photo{width:68px;height:68px;} .tile .tv{font-size:.9rem;}}
 </style>
 </head>
 <body>
@@ -129,13 +148,13 @@
 <div class="wrap">
   <div class="search">
     <span class="icon">🔍</span>
-    <input id="q" type="search" placeholder="חיפוש: דמי ועד, מעלית, זבל, חניה..." aria-label="חיפוש" maxlength="200" autocomplete="off">
+    <input id="q" type="search" placeholder="חיפוש: דמי ועד, מעלית, ביטוח, חניה..." aria-label="חיפוש" maxlength="200" autocomplete="off">
     <button class="clear" id="clear" type="button">ניקוי</button>
   </div>
 
   <div id="results"></div>
 
-  <div id="main">
+  <div id="main"><aside class="roof-notice"><h2>🏠 עלייה לגג הבניין</h2><p>עדכון מראש בקבוצת הדיירים, ליווי אנשי מקצוע ופינוי פסולת מיד בסיום העבודה.</p><button type="button" id="roof-link">לנהלי העלייה לגג</button></aside>
     <div class="emergency" id="emergency" aria-label="מספרי חירום"></div>
 
     <h2 class="section-title">במבט מהיר</h2>
@@ -167,6 +186,7 @@ const CONFIG = {
     { name: "תשלומים",   icon: "💰", color: "#1f8a5b" },
     { name: "ניקיון",     icon: "🧹", color: "#0e8fa3" },
     { name: "תחזוקה",    icon: "🔧", color: "#d07a12" },
+    { name: "ביטוח הבניין", icon: "🛡️", color: "#087f73" },
     { name: "אנשי קשר",  icon: "📞", color: "#1f5fd1" },
     { name: "נהלים",      icon: "📋", color: "#7a4fd1" },
     { name: "ישיבות",    icon: "🗓️", color: "#c2417a" },
@@ -175,12 +195,14 @@ const CONFIG = {
   ],
   // אריחי "במבט מהיר" — לחיצה על אריח מציגה את השאלה המלאה
   quick: [
+    {"icon": "🏠", "label": "עלייה לגג", "value": "עדכון מראש וליווי חובה", "question": "מה הנהלים לעלייה לגג הבניין?"},
     { icon: "💰", label: "דמי ועד", value: "300 ש\"ח לחודש", question: "כמה משלמים ועד בית?" },
     { icon: "📅", label: "מועד תשלום", value: "עד ה-10 בחודש", question: "עד מתי משלמים כל חודש?" },
     { icon: "🧹", label: "ניקיון מדרגות", value: "יום א׳ או ב׳", question: "מתי מנקים את חדר המדרגות?" },
     { icon: "🗑️", label: "פינוי זבל", value: "כל בוקר\n6:00–7:00", question: "מתי מפנים את הזבל?" },
     { icon: "🛋️", label: "הוצאת גרוטאות וגזם", value: "ימים א׳ ו-ד׳", question: "מתי מוציאים גרוטאות, גזם וקרטונים?" },
     { icon: "🔨", label: "שעות שיפוץ (א׳–ה׳)", value: "9:00–14:00\n16:00–19:00", question: "מותר לעשות שיפוצים בדירה?" },
+    { icon: "🛡️", label: "ביטוח הבניין", value: "הפניקס BUILDING", question: "מה מכסה ביטוח הבניין?" },
     { icon: "👤", label: "נציג ועד / גבייה", value: "רבין / הילה", question: "מי חברי הוועד?" }
   ],
   matchThreshold: 0.55,
@@ -197,6 +219,7 @@ const CONFIG = {
    תשובה שמכילה "[השלימו" לא מוצגת לדיירים.
 =========================================================================== */
 const FAQ = [
+  {"category": "נהלים", "question": "מה הנהלים לעלייה לגג הבניין?", "aliases": ["עלייה לגג", "עליה לגג", "גישה לגג", "איטום גג", "טכנאי בגג", "איש מקצוע בגג", "פסולת בגג", "עבודה על הגג", "דוד שמש", "ליווי אנשי מקצוע"], "answer": "לפני כל עלייה לגג הבניין חובה לעדכן מראש בקבוצת הוואטסאפ של הדיירים.\n\n• חובה על מזמין העבודה ללוות את אנשי המקצוע לאורך שהותם בגג ולוודא שלא יגרמו נזק לאיטום הגג או לציוד בעל ערך הנמצא עליו.\n• באחריות מזמין העבודה לוודא שאיש המקצוע מפנה את כל הפסולת, שאריות החומרים והציוד שלו מיד לאחר סיום העבודה.\n• אין להשאיר פסולת על הגג. יש לשמור על הגג נקי ועל תקינות האיטום והציוד.", "updated": "2026-12-17"},
   {
     category: "תשלומים",
     question: "כמה משלמים ועד בית?",
@@ -296,11 +319,115 @@ const FAQ = [
     updated: "2026-12-17"
   },
   {
-    category: "אנשי קשר",
-    question: "מי חברת הביטוח של הבניין?",
-    aliases: ["ביטוח בניין", "ביטוח", "ביטוח בית משותף", "ביטוח רכוש משותף", "חברת ביטוח", "תביעת ביטוח", "נזק", "בר עוז", "ברעוז"],
-    answer: "ביטוח הבניין: בר-עוז — המרכז לביטוח בתים משותפים\n\n• טלפון: 03-5020100\n• פקס: 03-5032908\n• מייל: batim@baroz.co.il\n• אתר: https://www.baroz.co.il\n\nנזק לרכוש המשותף (לובי, צנרת משותפת, חדר מדרגות) — עדכנו את הוועד לפני הפנייה לחברת הביטוח.",
-    updated: "2026-12-17"
+    "category": "ביטוח הבניין",
+    "question": "מה מכסה ביטוח הבניין?",
+    "aliases": [
+      "ביטוח",
+      "ביטוח בניין",
+      "כיסוי ביטוחי",
+      "ביטוח בית משותף",
+      "פוליסה",
+      "מה הביטוח כולל"
+    ],
+    "answer": "הפניקס BUILDING — באמצעות סוכנות בר עוז.\nתקופת הביטוח לפי הרשימה: 01.09.2026–31.08.2027.\n\n• מבנה ורכוש משותף: 1,540,000 ₪, בערך כינון.\n• תכולת הרכוש המשותף: 25,000 ₪.\n• אחריות כלפי צד שלישי: 5,000,000 ₪ למקרה ולתקופה.\n• חבות מעבידים: 20,000,000 ₪ לעובד, למקרה ולתקופה.\n• חבות חברי ועד הבית: עד 500,000 ₪.\n• הרחבות: נזקי מים, שבר שמשות, צמחיית גינה, חבות בגין חדר דיירים וסיכוני מעלית.\n\nהכיסויים כפופים לתנאי הפוליסה, לחריגים ולהשתתפות העצמית. המקור: רשימת הפוליסה, עמ׳ 1–4.",
+    "updated": "2026-12-17",
+    "validUntil": "2027-08-31"
+  },
+  {
+    "category": "ביטוח הבניין",
+    "question": "האם יש ביטוח נזקי מים וצנרת?",
+    "aliases": [
+      "נזקי מים",
+      "נזילה",
+      "פיצוץ צינור",
+      "הצפה",
+      "צנרת משותפת",
+      "רטיבות",
+      "אינסטלציה"
+    ],
+    "answer": "יש הרחבה לנזקי מים ונוזלים בחלקי המבנה המשותף. התיקון באמצעות ספק מטעם הפניקס.\nמוקד תביעות מים: 073-2076110.\nעלות בדיקה: 120 ₪ לכל ביקור. השתתפות עצמית לנזקי מים: 975 ₪, בהתאם לתנאי הפוליסה.\nיש לעדכן את הוועד ולתאם עם מוקד התביעות לפני הזמנת ספק פרטי.\nמקור: עמ׳ 2–3.",
+    "updated": "2026-12-17",
+    "validUntil": "2027-08-31"
+  },
+  {
+    "category": "ביטוח הבניין",
+    "question": "האם יש ביטוח צד ג׳, מעלית וחדר דיירים?",
+    "aliases": [
+      "צד ג",
+      "צד שלישי",
+      "פציעה",
+      "נפילה בלובי",
+      "אורח נפצע",
+      "חדר דיירים ביטוח",
+      "ביטוח מעלית",
+      "גימבורי"
+    ],
+    "answer": "אחריות צד שלישי בגין הרכוש המשותף עד 5,000,000 ₪ למקרה ביטוח ולכל תקופת הביטוח. הדיירים נחשבים לצד שלישי כלפי נציגות הבית לפי פרק זה.\nכלולות הרחבות חבות בגין סיכוני מעלית ושימוש בחדר הדיירים בהתאם לתנאי הפוליסה. אין בכך כיסוי לשבר מכני של המעלית.\nהשתתפות עצמית: 2,500 ₪ לנזק.\nמקור: עמ׳ 3–4.",
+    "updated": "2026-12-17",
+    "validUntil": "2027-08-31"
+  },
+  {
+    "category": "ביטוח הבניין",
+    "question": "האם הגינה והשמשות מבוטחות?",
+    "aliases": [
+      "גינה",
+      "צמחייה",
+      "שמשות",
+      "מראות",
+      "זכוכית",
+      "שבר חלון",
+      "ביטוח גינה",
+      "ביטוח שמשות"
+    ],
+    "answer": "כיסוי לצמחיית גינת קרקע ולשבר תאונתי של שמשות ומראות מקובעות ברכוש המשותף: עד 5% מסכום ביטוח הרכוש המשותף לכל אחד מהכיסויים (77,000 ₪ לפי הסכום הנקוב).\nמקור: עמ׳ 1–2.",
+    "updated": "2026-12-17",
+    "validUntil": "2027-08-31"
+  },
+  {
+    "category": "ביטוח הבניין",
+    "question": "מה לא מכוסה בביטוח הבניין?",
+    "aliases": [
+      "חריגים",
+      "רעידת אדמה",
+      "רעידות אדמה",
+      "שבר מכני",
+      "ביטוח דירה פרטית",
+      "תכולת דירה",
+      "מה לא מבוטח"
+    ],
+    "answer": "רכוש בתוך הדירות הפרטיות אינו חלק מביטוח הרכוש המשותף.\nרעידת אדמה ושבר מכני למתקני הבית המשותף אינם בתוקף לפי הרשימה. קיימים גם חריגים נוספים בפוליסה, ובהם חריג מגפה בפרקי הרכוש.\nהכיסוי לכל אירוע נבדק לפי תנאי הפוליסה המלאים.\nמקור: עמ׳ 1, 4–5.",
+    "updated": "2026-12-17",
+    "validUntil": "2027-08-31"
+  },
+  {
+    "category": "ביטוח הבניין",
+    "question": "כמה השתתפות עצמית יש בביטוח?",
+    "aliases": [
+      "השתתפות עצמית",
+      "כמה עולה תביעה",
+      "עלות תיקון ביטוח",
+      "גובה השתתפות עצמית"
+    ],
+    "answer": "• מבנה: 1,200 ₪ (אלא אם נקבע סכום ייעודי לסיכון).\n• תכולה משותפת: 1,303 ₪.\n• נזקי מים: 975 ₪.\n• אחריות צד שלישי: 2,500 ₪.\n• חבות חברי ועד: 1,500 ₪.\nכאשר אותו אירוע מכוסה לפי פרקי המבנה וצד ג׳, חלה השתתפות עצמית אחת, הגבוהה מביניהן.\nמקור: עמ׳ 2–4.",
+    "updated": "2026-12-17",
+    "validUntil": "2027-08-31"
+  },
+  {
+    "category": "ביטוח הבניין",
+    "question": "מי חברת הביטוח של הבניין ואיך מגישים תביעה?",
+    "aliases": [
+      "חברת ביטוח",
+      "תביעת ביטוח",
+      "תביעה",
+      "בר עוז",
+      "ברעוז",
+      "הפניקס",
+      "טלפון ביטוח",
+      "דיווח נזק"
+    ],
+    "answer": "המבטחת: הפניקס BUILDING. סוכנות הביטוח: בר עוז — המרכז לביטוח בתים משותפים.\nטלפון סוכנות: 03-5020100\nמייל: batim@baroz.co.il\nאתר: https://www.baroz.co.il\nמוקד תביעות נזקי מים: 073-2076110.\nבמקרה נזק לרכוש משותף: עדכנו את הוועד, תעדו את הנזק ופעלו לפי הנחיות המבטחת. לקבלת הפוליסה המלאה פנו לוועד.",
+    "updated": "2026-12-17",
+    "validUntil": "2027-08-31"
   },
   {
     category: "אנשי קשר",
@@ -598,5 +725,5 @@ function runSearch(query) {
   $("clear").onclick = clearSearch;
 })();
 </script>
-</body>
+<script>document.getElementById("roof-link").addEventListener("click",()=>{const t=[...document.querySelectorAll("#quick button")].find(x=>x.textContent.includes("עלייה לגג"));if(t)t.click();});</script></body>
 </html>
