@@ -10,8 +10,7 @@ A single-page, Hebrew (RTL) FAQ / info site for the residents of the "אדר 27"
 
 - Local preview: `firebase emulators:start --only hosting` (or `firebase serve`), or simply open `public/index.html` in a browser.
 - Deploy manually: `firebase deploy --only hosting` (project `adar27-residents-c3249`, set in `.firebaserc`).
-- CI (`.github/workflows/`): pushes to `main` deploy to the live channel; same-repo PRs get a preview channel.
-  **Note:** both workflows run `npm ci && npm run build`, but the repo has no `package.json`, so that step will fail. Either remove that step or add a `package.json` with a no-op `build` script.
+- CI (`.github/workflows/`): pushes to `main` deploy to the live channel; same-repo PRs get a preview channel. There is no build step — `public/` is deployed as-is. Deploys need the `FIREBASE_SERVICE_ACCOUNT_ADAR27_RESIDENTS_C3249` repo secret.
 
 ## Architecture of `public/index.html`
 
